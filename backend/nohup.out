@@ -1,0 +1,20 @@
+INFO 2025-09-03 12:04:19,497 autoreload Watching for file changes with StatReloader
+System check identified some issues:
+
+WARNINGS:
+?: (staticfiles.W004) The directory '/home/surajpokhrel16/p016-incus-management/backend/static' in the STATICFILES_DIRS setting does not exist.
+
+System check identified 1 issue (0 silenced).
+WARNING 2025-09-03 12:04:28,700 log Unauthorized: /api/v1/networks/
+WARNING 2025-09-03 12:04:28,701 basehttp "GET /api/v1/networks/ HTTP/1.1" 401 58
+WARNING 2025-09-03 12:04:34,942 log Unauthorized: /api/v1/networks/
+WARNING 2025-09-03 12:04:34,942 basehttp "POST /api/v1/networks/ HTTP/1.1" 401 58
+INFO 2025-09-03 12:06:00,943 basehttp "GET /api/v1/instances/my_instances/ HTTP/1.1" 200 1316
+INFO 2025-09-03 12:06:00,972 basehttp "GET /api/v1/instances/my_instances/ HTTP/1.1" 200 1316
+INFO 2025-09-03 12:06:03,139 basehttp "GET /api/v1/networks/ HTTP/1.1" 200 2067
+INFO 2025-09-03 12:06:03,147 basehttp "GET /api/v1/networks/ HTTP/1.1" 200 2067
+INFO 2025-09-03 12:06:03,198 basehttp "GET /api/v1/networks/ HTTP/1.1" 200 2067
+INFO 2025-09-03 12:06:03,247 basehttp "GET /api/v1/networks/ HTTP/1.1" 200 2067
+INFO 2025-09-03 12:06:07,374 basehttp "OPTIONS /api/v1/networks/16/ HTTP/1.1" 200 0
+INFO 2025-09-03 12:06:07,432 basehttp "DELETE /api/v1/networks/16/ HTTP/1.1" 204 0
+INFO 2025-09-03 12:06:07,482 basehttp "GET /api/v1/networks/ HTTP/1.1" 200 1774

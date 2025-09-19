@@ -1,0 +1,9 @@
+INFO 2025-09-07 13:23:12,107 autoreload 56615 137282599067648 Watching for file changes with StatReloader
+INFO 2025-09-07 13:23:21,028 basehttp 56615 137282427807296 "GET /admin/ HTTP/1.1" 302 0
+INFO 2025-09-07 13:23:44,014 oauth_flow_middleware 56615 137282427807296 Processing OAuth request: /accounts/github/login/
+INFO 2025-09-07 13:23:44,057 basehttp 56615 137282427807296 "GET /accounts/github/login/ HTTP/1.1" 302 0
+INFO 2025-09-07 13:23:44,733 oauth_flow_middleware 56615 137282427807296 Processing OAuth request: /accounts/github/login/callback/
+INFO 2025-09-07 13:23:44,733 oauth_flow_middleware 56615 137282427807296 Processing OAuth callback with session: 8aifgfaqs8sgoufwf1hq5xwzak0vwbzp
+DEBUG 2025-09-07 13:23:46,320 social_adapters 56615 137282427807296 Using existing session for social login: 8aifgfaqs8sgoufwf1hq5xwzak0vwbzp
+INFO 2025-09-07 13:23:46,658 session_backends 56615 137282427807296 Attempting force create for race condition session: 8aifgfaqs8sgoufwf1hq5xwzak0vwbzp
+INFO 2025-09-07 13:23:46,691 basehttp 56615 137282427807296 "GET /accounts/github/login/callback/?code=687a4e5e4ccba3d65719&state=VMEsQWptwV4wpo3b HTTP/1.1" 302 0

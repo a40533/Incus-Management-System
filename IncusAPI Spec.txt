@@ -1,0 +1,1433 @@
+Incus external REST API
+ 1.0 
+OAS 2.0
+This is the REST API used by all Incus clients.
+Internal endpoints aren't included in this documentation.
+
+The Incus API is available over both a local unix+http and remote https API.
+Authentication for local users relies on group membership and access to the unix socket.
+For remote users, the default authentication method is TLS client
+certificates.
+
+Incus upstream - Website
+Send email to Incus upstream
+Apache-2.0
+server
+
+
+GET
+/
+Get the supported API endpoints
+
+
+GET
+/1.0
+Get the server environment and configuration
+
+
+PATCH
+/1.0
+Partially update the server configuration
+
+
+PUT
+/1.0
+Update the server configuration
+
+
+GET
+/1.0/events
+Get the event stream
+
+
+GET
+/1.0/resources
+Get system resources information
+
+
+GET
+/1.0?public
+Get the server environment
+
+certificates
+
+
+GET
+/1.0/certificates
+Get the trusted certificates
+
+
+POST
+/1.0/certificates
+Add a trusted certificate
+
+
+DELETE
+/1.0/certificates/{fingerprint}
+Delete the trusted certificate
+
+
+GET
+/1.0/certificates/{fingerprint}
+Get the trusted certificate
+
+
+PATCH
+/1.0/certificates/{fingerprint}
+Partially update the trusted certificate
+
+
+PUT
+/1.0/certificates/{fingerprint}
+Update the trusted certificate
+
+
+POST
+/1.0/certificates?public
+Add a trusted certificate
+
+
+GET
+/1.0/certificates?recursion=1
+Get the trusted certificates
+
+cluster
+
+
+GET
+/1.0/cluster
+Get the cluster configuration
+
+
+PUT
+/1.0/cluster
+Update the cluster configuration
+
+
+PUT
+/1.0/cluster/certificate
+Update the certificate for the cluster
+
+
+POST
+/1.0/cluster/groups
+Create a cluster group.
+
+
+GET
+/1.0/cluster/members
+Get the cluster members
+
+
+POST
+/1.0/cluster/members
+Request a join token
+
+
+DELETE
+/1.0/cluster/members/{name}
+Delete the cluster member
+
+
+GET
+/1.0/cluster/members/{name}
+Get the cluster member
+
+
+PATCH
+/1.0/cluster/members/{name}
+Partially update the cluster member
+
+
+POST
+/1.0/cluster/members/{name}
+Rename the cluster member
+
+
+PUT
+/1.0/cluster/members/{name}
+Update the cluster member
+
+
+GET
+/1.0/cluster/members/{name}/state
+Get state of the cluster member
+
+
+POST
+/1.0/cluster/members/{name}/state
+Evacuate or restore a cluster member
+
+
+GET
+/1.0/cluster/members?recursion=1
+Get the cluster members
+
+cluster-groups
+
+
+GET
+/1.0/cluster/groups
+Get the cluster groups
+
+
+DELETE
+/1.0/cluster/groups/{name}
+Delete the cluster group.
+
+
+GET
+/1.0/cluster/groups/{name}
+Get the cluster group
+
+
+PATCH
+/1.0/cluster/groups/{name}
+Update the cluster group
+
+
+POST
+/1.0/cluster/groups/{name}
+Rename the cluster group
+
+
+PUT
+/1.0/cluster/groups/{name}
+Update the cluster group
+
+
+GET
+/1.0/cluster/groups?recursion=1
+Get the cluster groups
+
+images
+
+
+GET
+/1.0/images
+Get the images
+
+
+POST
+/1.0/images
+Add an image
+
+
+DELETE
+/1.0/images/{fingerprint}
+Delete the image
+
+
+GET
+/1.0/images/{fingerprint}
+Get the image
+
+
+PATCH
+/1.0/images/{fingerprint}
+Partially update the image
+
+
+PUT
+/1.0/images/{fingerprint}
+Update the image
+
+
+GET
+/1.0/images/{fingerprint}/export
+Get the raw image file(s)
+
+
+POST
+/1.0/images/{fingerprint}/export
+Make the server push the image to a remote server
+
+
+GET
+/1.0/images/{fingerprint}/export?public
+Get the raw image file(s)
+
+
+POST
+/1.0/images/{fingerprint}/refresh
+Refresh an image
+
+
+POST
+/1.0/images/{fingerprint}/secret
+Generate secret for retrieval of the image by an untrusted client
+
+
+GET
+/1.0/images/{fingerprint}?public
+Get the public image
+
+
+GET
+/1.0/images/aliases
+Get the image aliases
+
+
+POST
+/1.0/images/aliases
+Add an image alias
+
+
+DELETE
+/1.0/images/aliases/{name}
+Delete the image alias
+
+
+GET
+/1.0/images/aliases/{name}
+Get the image alias
+
+
+PATCH
+/1.0/images/aliases/{name}
+Partially update the image alias
+
+
+POST
+/1.0/images/aliases/{name}
+Rename the image alias
+
+
+PUT
+/1.0/images/aliases/{name}
+Update the image alias
+
+
+GET
+/1.0/images/aliases/{name}?public
+Get the public image alias
+
+
+GET
+/1.0/images/aliases?recursion=1
+Get the image aliases
+
+
+GET
+/1.0/images?public
+Get the public images
+
+
+POST
+/1.0/images?public
+Add an image
+
+
+GET
+/1.0/images?public&recursion=1
+Get the public images
+
+
+GET
+/1.0/images?recursion=1
+Get the images
+
+instances
+
+
+GET
+/1.0/instances
+Get the instances
+
+
+POST
+/1.0/instances
+Create a new instance
+
+
+PUT
+/1.0/instances
+Bulk instance state update
+
+
+DELETE
+/1.0/instances/{name}
+Delete an instance
+
+
+GET
+/1.0/instances/{name}
+Get the instance
+
+
+PATCH
+/1.0/instances/{name}
+Partially update the instance
+
+
+POST
+/1.0/instances/{name}
+Rename or move/migrate an instance
+
+
+PUT
+/1.0/instances/{name}
+Update the instance
+
+
+GET
+/1.0/instances/{name}/access
+Get who has access to an instance
+
+
+GET
+/1.0/instances/{name}/backups
+Get the backups
+
+
+POST
+/1.0/instances/{name}/backups
+Create a backup
+
+
+DELETE
+/1.0/instances/{name}/backups/{backup}
+Delete a backup
+
+
+GET
+/1.0/instances/{name}/backups/{backup}
+Get the backup
+
+
+POST
+/1.0/instances/{name}/backups/{backup}
+Rename a backup
+
+
+GET
+/1.0/instances/{name}/backups/{backup}/export
+Get the raw backup file(s)
+
+
+GET
+/1.0/instances/{name}/backups?recursion=1
+Get the backups
+
+
+DELETE
+/1.0/instances/{name}/console
+Clear the console log
+
+
+GET
+/1.0/instances/{name}/console
+Get console output
+
+
+POST
+/1.0/instances/{name}/console
+Connect to console
+
+
+GET
+/1.0/instances/{name}/debug/memory
+Get memory debug information of an instance
+
+
+POST
+/1.0/instances/{name}/exec
+Run a command
+
+
+DELETE
+/1.0/instances/{name}/files
+Delete a file
+
+
+GET
+/1.0/instances/{name}/files
+Get a file
+
+
+HEAD
+/1.0/instances/{name}/files
+Get metadata for a file
+
+
+POST
+/1.0/instances/{name}/files
+Create or replace a file
+
+
+GET
+/1.0/instances/{name}/logs
+Get the log files
+
+
+DELETE
+/1.0/instances/{name}/logs/{filename}
+Delete the log file
+
+
+GET
+/1.0/instances/{name}/logs/{filename}
+Get the log file
+
+
+GET
+/1.0/instances/{name}/logs/exec-output
+Get the exec record-output files
+
+
+DELETE
+/1.0/instances/{name}/logs/exec-output/{filename}
+Delete the exec record-output file
+
+
+GET
+/1.0/instances/{name}/logs/exec-output/{filename}
+Get the exec-output log file
+
+
+GET
+/1.0/instances/{name}/metadata
+Get the instance image metadata
+
+
+PATCH
+/1.0/instances/{name}/metadata
+Partially update the image metadata
+
+
+PUT
+/1.0/instances/{name}/metadata
+Update the image metadata
+
+
+DELETE
+/1.0/instances/{name}/metadata/templates
+Delete a template file
+
+
+GET
+/1.0/instances/{name}/metadata/templates
+Get the template file names or a specific
+
+
+POST
+/1.0/instances/{name}/metadata/templates
+Create or replace a template file
+
+
+POST
+/1.0/instances/{name}/rebuild
+Rebuild an instance
+
+
+GET
+/1.0/instances/{name}/sftp
+Get the instance SFTP connection
+
+
+GET
+/1.0/instances/{name}/snapshots
+Get the snapshots
+
+
+POST
+/1.0/instances/{name}/snapshots
+Create a snapshot
+
+
+DELETE
+/1.0/instances/{name}/snapshots/{snapshot}
+Delete a snapshot
+
+
+GET
+/1.0/instances/{name}/snapshots/{snapshot}
+Get the snapshot
+
+
+PATCH
+/1.0/instances/{name}/snapshots/{snapshot}
+Partially update snapshot
+
+
+POST
+/1.0/instances/{name}/snapshots/{snapshot}
+Rename or move/migrate a snapshot
+
+
+PUT
+/1.0/instances/{name}/snapshots/{snapshot}
+Update snapshot
+
+
+GET
+/1.0/instances/{name}/snapshots?recursion=1
+Get the snapshots
+
+
+GET
+/1.0/instances/{name}/state
+Get the runtime state
+
+
+PUT
+/1.0/instances/{name}/state
+Change the state
+
+
+GET
+/1.0/instances/{name}?recursion=1
+Get the instance
+
+
+GET
+/1.0/instances?recursion=1
+Get the instances
+
+
+GET
+/1.0/instances?recursion=2
+Get the instances
+
+default
+
+
+GET
+/1.0/metadata/configuration
+Get the metadata configuration
+
+metrics
+
+
+GET
+/1.0/metrics
+Get metrics
+
+network-acls
+
+
+GET
+/1.0/network-acls
+Get the network ACLs
+
+
+POST
+/1.0/network-acls
+Add a network ACL
+
+
+DELETE
+/1.0/network-acls/{name}
+Delete the network ACL
+
+
+GET
+/1.0/network-acls/{name}
+Get the network ACL
+
+
+PATCH
+/1.0/network-acls/{name}
+Partially update the network ACL
+
+
+POST
+/1.0/network-acls/{name}
+Rename the network ACL
+
+
+PUT
+/1.0/network-acls/{name}
+Update the network ACL
+
+
+GET
+/1.0/network-acls/{name}/log
+Get the network ACL log
+
+
+GET
+/1.0/network-acls?recursion=1
+Get the network ACLs
+
+network-address-sets
+
+
+GET
+/1.0/network-address-sets
+Get the network address sets
+
+
+POST
+/1.0/network-address-sets
+Add a network address set
+
+
+DELETE
+/1.0/network-address-sets/{name}
+Delete the network address set
+
+
+GET
+/1.0/network-address-sets/{name}
+Get the network address set
+
+
+PATCH
+/1.0/network-address-sets/{name}
+Partially update the network address set
+
+
+POST
+/1.0/network-address-sets/{name}
+Rename the network address set
+
+
+PUT
+/1.0/network-address-sets/{name}
+Update the network address set
+
+
+GET
+/1.0/network-address-sets?recursion=1
+Get the network address sets
+
+network-allocations
+
+
+GET
+/1.0/network-allocations
+Get the network allocations in use (`network`, `network-forward` and `load-balancer` and `instance`)
+
+network-integrations
+
+
+GET
+/1.0/network-integrations
+Get the network integrations
+
+
+POST
+/1.0/network-integrations
+Add a network integration
+
+
+DELETE
+/1.0/network-integrations/{integration}
+Delete the network integration
+
+
+GET
+/1.0/network-integrations/{integration}
+Get the network integration
+
+
+PATCH
+/1.0/network-integrations/{integration}
+Partially update the network integration
+
+
+POST
+/1.0/network-integrations/{integration}
+Rename the network integration
+
+
+PUT
+/1.0/network-integrations/{integration}
+Update the network integration
+
+
+GET
+/1.0/network-integrations?recursion=1
+Get the network integrations
+
+network-zones
+
+
+GET
+/1.0/network-zones
+Get the network zones
+
+
+POST
+/1.0/network-zones
+Add a network zone
+
+
+DELETE
+/1.0/network-zones/{zone}
+Delete the network zone
+
+
+GET
+/1.0/network-zones/{zone}
+Get the network zone
+
+
+PATCH
+/1.0/network-zones/{zone}
+Partially update the network zone
+
+
+PUT
+/1.0/network-zones/{zone}
+Update the network zone
+
+
+GET
+/1.0/network-zones/{zone}/records
+Get the network zone records
+
+
+POST
+/1.0/network-zones/{zone}/records
+Add a network zone record
+
+
+DELETE
+/1.0/network-zones/{zone}/records/{name}
+Delete the network zone record
+
+
+GET
+/1.0/network-zones/{zone}/records/{name}
+Get the network zone record
+
+
+PATCH
+/1.0/network-zones/{zone}/records/{name}
+Partially update the network zone record
+
+
+PUT
+/1.0/network-zones/{zone}/records/{name}
+Update the network zone record
+
+
+GET
+/1.0/network-zones/{zone}/records?recursion=1
+Get the network zone records
+
+
+GET
+/1.0/network-zones?recursion=1
+Get the network zones
+
+networks
+
+
+GET
+/1.0/networks
+Get the networks
+
+
+POST
+/1.0/networks
+Add a network
+
+
+DELETE
+/1.0/networks/{name}
+Delete the network
+
+
+GET
+/1.0/networks/{name}
+Get the network
+
+
+PATCH
+/1.0/networks/{name}
+Partially update the network
+
+
+POST
+/1.0/networks/{name}
+Rename the network
+
+
+PUT
+/1.0/networks/{name}
+Update the network
+
+
+GET
+/1.0/networks/{name}/leases
+Get the DHCP leases
+
+
+GET
+/1.0/networks/{name}/state
+Get the network state
+
+
+GET
+/1.0/networks?recursion=1
+Get the networks
+
+network-forwards
+
+
+GET
+/1.0/networks/{networkName}/forwards
+Get the network address forwards
+
+
+POST
+/1.0/networks/{networkName}/forwards
+Add a network address forward
+
+
+DELETE
+/1.0/networks/{networkName}/forwards/{listenAddress}
+Delete the network address forward
+
+
+GET
+/1.0/networks/{networkName}/forwards/{listenAddress}
+Get the network address forward
+
+
+PATCH
+/1.0/networks/{networkName}/forwards/{listenAddress}
+Partially update the network address forward
+
+
+PUT
+/1.0/networks/{networkName}/forwards/{listenAddress}
+Update the network address forward
+
+
+GET
+/1.0/networks/{networkName}/forwards?recursion=1
+Get the network address forwards
+
+network-load-balancers
+
+
+GET
+/1.0/networks/{networkName}/load-balancers
+Get the network address of load balancers
+
+
+POST
+/1.0/networks/{networkName}/load-balancers
+Add a network load balancer
+
+
+DELETE
+/1.0/networks/{networkName}/load-balancers/{listenAddress}
+Delete the network address load balancer
+
+
+GET
+/1.0/networks/{networkName}/load-balancers/{listenAddress}
+Get the network address load balancer
+
+
+PATCH
+/1.0/networks/{networkName}/load-balancers/{listenAddress}
+Partially update the network address load balancer
+
+
+PUT
+/1.0/networks/{networkName}/load-balancers/{listenAddress}
+Update the network address load balancer
+
+
+GET
+/1.0/networks/{networkName}/load-balancers/{listenAddress}/state
+Get the network address load balancer state
+
+
+GET
+/1.0/networks/{networkName}/load-balancers?recursion=1
+Get the network address load balancers
+
+network-peers
+
+
+GET
+/1.0/networks/{networkName}/peers
+Get the network peers
+
+
+POST
+/1.0/networks/{networkName}/peers
+Add a network peer
+
+
+DELETE
+/1.0/networks/{networkName}/peers/{peerName}
+Delete the network peer
+
+
+GET
+/1.0/networks/{networkName}/peers/{peerName}
+Get the network peer
+
+
+PATCH
+/1.0/networks/{networkName}/peers/{peerName}
+Partially update the network peer
+
+
+PUT
+/1.0/networks/{networkName}/peers/{peerName}
+Update the network peer
+
+
+GET
+/1.0/networks/{networkName}/peers?recursion=1
+Get the network peers
+
+operations
+
+
+GET
+/1.0/operations
+Get the operations
+
+
+DELETE
+/1.0/operations/{id}
+Cancel the operation
+
+
+GET
+/1.0/operations/{id}
+Get the operation state
+
+
+GET
+/1.0/operations/{id}/wait
+Wait for the operation
+
+
+GET
+/1.0/operations/{id}/wait?public
+Wait for the operation
+
+
+GET
+/1.0/operations/{id}/websocket
+Get the websocket stream
+
+
+GET
+/1.0/operations/{id}/websocket?public
+Get the websocket stream
+
+
+GET
+/1.0/operations?recursion=1
+Get the operations
+
+profiles
+
+
+GET
+/1.0/profiles
+Get the profiles
+
+
+POST
+/1.0/profiles
+Add a profile
+
+
+DELETE
+/1.0/profiles/{name}
+Delete the profile
+
+
+GET
+/1.0/profiles/{name}
+Get the profile
+
+
+PATCH
+/1.0/profiles/{name}
+Partially update the profile
+
+
+POST
+/1.0/profiles/{name}
+Rename the profile
+
+
+PUT
+/1.0/profiles/{name}
+Update the profile
+
+
+GET
+/1.0/profiles?recursion=1
+Get the profiles
+
+projects
+
+
+GET
+/1.0/projects
+Get the projects
+
+
+POST
+/1.0/projects
+Add a project
+
+
+DELETE
+/1.0/projects/{name}
+Delete the project
+
+
+GET
+/1.0/projects/{name}
+Get the project
+
+
+PATCH
+/1.0/projects/{name}
+Partially update the project
+
+
+POST
+/1.0/projects/{name}
+Rename the project
+
+
+PUT
+/1.0/projects/{name}
+Update the project
+
+
+GET
+/1.0/projects/{name}/access
+Get who has access to a project
+
+
+GET
+/1.0/projects/{name}/state
+Get the project state
+
+
+GET
+/1.0/projects?recursion=1
+Get the projects
+
+storage
+
+
+GET
+/1.0/storage-pools
+Get the storage pools
+
+
+POST
+/1.0/storage-pools
+Add a storage pool
+
+
+DELETE
+/1.0/storage-pools/{name}/buckets/{bucketName}
+Delete the storage bucket
+
+
+PATCH
+/1.0/storage-pools/{name}/buckets/{bucketName}
+Partially update the storage bucket.
+
+
+PUT
+/1.0/storage-pools/{name}/buckets/{bucketName}
+Update the storage bucket
+
+
+DELETE
+/1.0/storage-pools/{name}/buckets/{bucketName}/keys/{keyName}
+Delete the storage bucket key
+
+
+PUT
+/1.0/storage-pools/{name}/buckets/{bucketName}/keys/{keyName}
+Update the storage bucket key
+
+
+GET
+/1.0/storage-pools/{name}/resources
+Get storage pool resources information
+
+
+DELETE
+/1.0/storage-pools/{poolName}
+Delete the storage pool
+
+
+GET
+/1.0/storage-pools/{poolName}
+Get the storage pool
+
+
+PATCH
+/1.0/storage-pools/{poolName}
+Partially update the storage pool
+
+
+PUT
+/1.0/storage-pools/{poolName}
+Update the storage pool
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets
+Get the storage pool buckets
+
+
+POST
+/1.0/storage-pools/{poolName}/buckets
+Add a storage pool bucket.
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}
+Get the storage pool bucket
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups
+Get the storage bucket backups
+
+
+POST
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups
+Create a storage bucket backup
+
+
+DELETE
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups/{backupName}
+Delete a storage bucket backup
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups/{backupName}
+Get the storage bucket backup
+
+
+POST
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups/{backupName}
+Rename a storage bucket backup
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups/{backupName}/export
+Get the raw backup file
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/backups?recursion=1
+Get the storage bucket backups
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/keys
+Get the storage pool bucket keys
+
+
+POST
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/keys
+Add a storage pool bucket key.
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/keys/{keyName}
+Get the storage pool bucket key
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets/{bucketName}/keys?recursion=1
+Get the storage pool bucket keys
+
+
+GET
+/1.0/storage-pools/{poolName}/buckets?recursion=1
+Get the storage pool buckets
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes
+Get the storage volumes
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes
+Add a storage volume
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}
+Get the storage volumes
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}
+Add a storage volume
+
+
+DELETE
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}
+Delete the storage volume
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}
+Get the storage volume
+
+
+PATCH
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}
+Partially update the storage volume
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}
+Rename or move/migrate a storage volume
+
+
+PUT
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}
+Update the storage volume
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups
+Get the storage volume backups
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups
+Create a storage volume backup
+
+
+DELETE
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups/{backupName}
+Delete a storage volume backup
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups/{backupName}
+Get the storage volume backup
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups/{backupName}
+Rename a storage volume backup
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups/{backupName}/export
+Get the raw backup file
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/backups?recursion=1
+Get the storage volume backups
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/sftp
+Get the storage volume SFTP connection
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots
+Get the storage volume snapshots
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots
+Create a storage volume snapshot
+
+
+DELETE
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}
+Delete a storage volume snapshot
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}
+Get the storage volume snapshot
+
+
+PATCH
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}
+Partially update the storage volume snapshot
+
+
+POST
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}
+Rename a storage volume snapshot
+
+
+PUT
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots/{snapshotName}
+Update the storage volume snapshot
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/snapshots?recursion=1
+Get the storage volume snapshots
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}/{volumeName}/state
+Get the storage volume state
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes/{type}?recursion=1
+Get the storage volumes
+
+
+GET
+/1.0/storage-pools/{poolName}/volumes?recursion=1
+Get the storage volumes
+
+
+GET
+/1.0/storage-pools?recursion=1
+Get the storage pools
+
+warnings
+
+
+GET
+/1.0/warnings
+List the warnings
+
+
+DELETE
+/1.0/warnings/{uuid}
+Delete the warning
+
+
+GET
+/1.0/warnings/{uuid}
+Get the warning
+
+
+PATCH
+/1.0/warnings/{uuid}
+Partially update the warning
+
+
+PUT
+/1.0/warnings/{uuid}
+Update the warning
+
+
+GET
+/1.0/warnings?recursion=1
+Get the warnings
+

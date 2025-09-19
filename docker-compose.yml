@@ -1,0 +1,41 @@
+services:
+  # The Django Backend Service using host Incus
+  backend:
+    build: 
+      context: ./backend
+      args:
+        - INCUS_GID=${INCUS_GID:-998}
+    container_name: incus-mgmt-backend
+    volumes:
+      # Mount local code for live-reloading during development
+      - ./backend:/app
+      # Mount host Incus socket and data directories
+      - /var/lib/incus:/var/lib/incus
+      - /var/log/incus:/var/log/incus:ro
+      # Mount Incus client configuration
+      - /root/.config/incus:/root/.config/incus:ro
+      # Optional: Mount user's Incus config if running as non-root
+      - ${HOME}/.config/incus:/home/appuser/.config/incus:ro
+    ports:
+      - "8000:8000"
+    environment:
+      # You can add environment variables here later
+      - DJANGO_SETTINGS_MODULE=backend.settings
+      # Tell the application to use host Incus
+      - INCUS_SOCKET=/var/lib/incus/unix.socket
+    # Remove privileged mode since we're using host Incus
+    user: root
+    group_add:
+      - incus
+
+  # The React Frontend Service
+  frontend:
+    build: ./frontend
+    container_name: incus-mgmt-frontend
+    ports:
+      # Map the Vite default port 5173 to port 80 inside the container
+      - "5173:80"
+    depends_on:
+      - backend
+
+# Note: Removed Docker volumes since we're using host Incus
